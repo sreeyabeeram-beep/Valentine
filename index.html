@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ko 💘 Sreeya</title>
+  <style>
+    :root{
+      --bg1:#fff0f7;
+      --bg2:#ffe3f1;
+      --card:#ffffffcc;
+      --text:#1f1f1f;
+      --accent:#ff2d6f;
+      --accent2:#7c3aed;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 10%, var(--bg1), transparent 60%),
+                  radial-gradient(900px 500px at 80% 20%, var(--bg2), transparent 60%),
+                  linear-gradient(180deg, #fff, #fff7fb);
+      overflow:hidden;
+      padding: 22px;
+    }
+
+    /* floating hearts */
+    .hearts{position:fixed; inset:0; pointer-events:none; opacity:.55}
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      transform: rotate(45deg);
+      background: var(--accent);
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px rgba(255,45,111,.25));
+    }
+    .heart::before,.heart::after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px;
+      background: var(--accent);
+      border-radius:50%;
+    }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ left:0; top:-7px; }
+    @keyframes floatUp{
+      from{ transform: translateY(20vh) rotate(45deg); opacity:0 }
+      10%{opacity:1}
+      to{ transform: translateY(-120vh) rotate(45deg); opacity:0 }
+    }
+
+    .card{
+      width:min(760px, 94vw);
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,45,111,.18);
+      border-radius:26px;
+      box-shadow: 0 18px 60px rgba(16, 24, 40, .10);
+      padding: 30px 22px;
+      text-align:center;
+      position:relative;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,45,111,.10);
+      border: 1px solid rgba(255,45,111,.20);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      margin: 6px 0 10px;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin: 0 auto 18px;
+      max-width: 60ch;
+      font-size: 16px;
+      line-height:1.6;
+      opacity:.92;
+    }
+
+    .jp{
+      display:inline-block;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(124,58,237,.08);
+      border: 1px solid rgba(124,58,237,.18);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+
+    button{
+      border:0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      font-size: 16px;
+      min-width: 170px;
+    }
+
+    .yes{
+      background: linear-gradient(135deg, var(--accent), #ff5aa5);
+      color:white;
+      box-shadow: 0 10px 24px rgba(255,45,111,.28);
+    }
+    .yes:hover{ transform: translateY(-1px); box-shadow: 0 14px 32px rgba(255,45,111,.32); }
+
+    .no{
+      background: white;
+      border:1px solid rgba(124,58,237,.25);
+      color:#3b2a5a;
+    }
+
+    .tiny{
+      font-size: 12px;
+      opacity:.72;
+      margin-top:14px;
+    }
+
+    .result{
+      margin-top: 18px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(124,58,237,.08);
+      border: 1px solid rgba(124,58,237,.18);
+      display:none;
+    }
+    .result strong{ color: var(--accent2); }
+
+    .footer{
+      margin-top: 14px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .copy{
+      background: rgba(0,0,0,.04);
+      border:1px solid rgba(0,0,0,.08);
+      color:#111;
+      font-weight:800;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      min-width: 210px;
+      cursor:pointer;
+    }
+
+    @keyframes pop{
+      0%{ transform: scale(.98); }
+      45%{ transform: scale(1.03); }
+      100%{ transform: scale(1); }
+    }
+    .pop{ animation: pop .22s ease-out; }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <div class="pill">💌 Ko-only link (no screenshots allowed)</div>
+
+    <h1 id="headline">Ko… will you be my Valentine? 💘</h1>
+
+    <p class="sub" id="subline">
+      I made you a tiny website because you’re my favorite person.
+      There is only one correct answer. Please choose wisely. 😌💗
+      <span class="jp"><strong>日本語ちょっとだけ:</strong> ねえ、恋人になってくれる？（バレンタイン）💝</span>
+    </p>
+
+    <div class="row">
+      <button class="yes" id="yesBtn">YES 💖</button>
+      <button class="no" id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="result" id="resultBox">
+      <div style="font-size:18px; margin-bottom:6px;">
+        <strong>YAYYYYY</strong> 😭💞
+      </div>
+      <div id="resultText" style="font-size:15px; line-height:1.6;">
+        Copy this message and send it to Sreeya:
+      </div>
+
+      <div class="footer">
+        <button class="copy" id="copyBtn">Copy “YES” message 💌</button>
+      </div>
+
+      <div class="tiny">P.S. <span aria-label="Japanese">大好き</span> means “I really love you.” 🥺</div>
+    </div>
+
+    <div class="tiny">Made with embarrassing levels of affection 💘</div>
+  </main>
+
+  <script>
+    // ========= NAMES (already set) =========
+    const yourName = "Sreeya";
+    const hisName  = "Ko";
+    // ======================================
+
+    document.getElementById("headline").textContent = `${hisName}… will you be my Valentine? 💘`;
+
+    // Floating hearts
+    const hearts = document.getElementById("hearts");
+    const heartCount = 24;
+    for (let i = 0; i < heartCount; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random() * 100;
+      const delay = Math.random() * 6;
+      const dur = 6 + Math.random() * 8;
+      const size = 10 + Math.random() * 12;
+      h.style.left = left + "vw";
+      h.style.bottom = (-10 - Math.random() * 20) + "vh";
+      h.style.animationDelay = delay + "s";
+      h.style.animationDuration = dur + "s";
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      hearts.appendChild(h);
+    }
+
+    const resultBox = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const yesMessage =
+      `YES 😌💖 Ko is Sreeya’s Valentine. (はい、バレンタインになるよ 💝)`;
+
+    function showYes() {
+      resultBox.style.display = "block";
+      resultBox.classList.remove("pop");
+      void resultBox.offsetWidth;
+      resultBox.classList.add("pop");
+
+      resultText.textContent = `Copy + send this to ${yourName}: “${yesMessage}”`;
+      burst();
+    }
+
+    // No is not allowed 😈
+    const noPhrases = [
+      "Nice try 😌",
+      "Incorrect answer 😭",
+      "Absolutely not 😂",
+      "Press YES pls",
+      "Be serious 💗",
+      "Try again, babe",
+      "Only YES works",
+      "I said what I said"
+    ];
+    let noCount = 0;
+
+    function dodgeNo() {
+      noCount++;
+      noBtn.textContent = noPhrases[Math.min(noCount, noPhrases.length-1)];
+      const x = (Math.random()*2 - 1) * 220;
+      const y = (Math.random()*2 - 1) * 160;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      // after a few tries, we auto-accept 😌
+      if (noCount >= 6) {
+        showYes();
+        noBtn.disabled = true;
+        noBtn.style.opacity = .55;
+        noBtn.style.cursor = "not-allowed";
+      }
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeNo);
+    noBtn.addEventListener("click", dodgeNo);
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); dodgeNo(); }, {passive:false});
+
+    yesBtn.addEventListener("click", showYes);
+
+    copyBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(yesMessage);
+        copyBtn.textContent = "Copied 💌";
+        setTimeout(()=> copyBtn.textContent="Copy “YES” message 💌", 1200);
+      } catch(e){
+        alert("Copy failed — you can manually copy:\n\n" + yesMessage);
+      }
+    });
+
+    // confetti-ish burst
+    function burst(){
+      for(let i=0;i<16;i++){
+        const s=document.createElement("div");
+        s.style.position="fixed";
+        s.style.left=(50+ (Math.random()*20-10))+"vw";
+        s.style.top=(45+ (Math.random()*10-5))+"vh";
+        s.style.width="8px";
+        s.style.height="8px";
+        s.style.borderRadius="999px";
+        s.style.background = (Math.random()>.5) ? "rgba(255,45,111,.9)" : "rgba(124,58,237,.9)";
+        s.style.pointerEvents="none";
+        s.style.zIndex=9999;
+        document.body.appendChild(s);
+
+        const dx = (Math.random()*2-1) * 240;
+        const dy = (Math.random()*2-1) * 240;
+        const start = performance.now();
+        const dur = 850 + Math.random()*450;
+
+        function anim(t){
+          const p = Math.min(1, (t-start)/dur);
+          s.style.transform = `translate(${dx*p}px, ${dy*p}px)`;
+          s.style.opacity = String(1-p);
+          if(p<1) requestAnimationFrame(anim);
+          else s.remove();
+        }
+        requestAnimationFrame(anim);
+      }
+    }
+  </script>
+</body>
+</html>
