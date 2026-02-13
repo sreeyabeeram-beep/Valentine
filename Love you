@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ko-san 💘 Sreeya</title>
+  <style>
+    :root{
+      --bg1:#fff0f7;
+      --bg2:#ffe3f1;
+      --card:#ffffffcc;
+      --text:#1f1f1f;
+      --accent:#ff2d6f;
+      --accent2:#7c3aed;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, var(--bg1), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, var(--bg2), transparent 60%),
+        linear-gradient(180deg, #fff, #fff7fb);
+      overflow:hidden;
+      padding:22px;
+    }
+
+    /* floating hearts */
+    .hearts{position:fixed; inset:0; pointer-events:none; opacity:.55}
+    .heart{
+      position:absolute;
+      width:14px;height:14px;
+      transform:rotate(45deg);
+      background:var(--accent);
+      animation:floatUp linear infinite;
+      filter:drop-shadow(0 6px 10px rgba(255,45,111,.25));
+    }
+    .heart::before,.heart::after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;
+      background:var(--accent);
+      border-radius:50%;
+    }
+    .heart::before{left:-7px;top:0}
+    .heart::after{left:0;top:-7px}
+    @keyframes floatUp{
+      from{transform:translateY(20vh) rotate(45deg);opacity:0}
+      10%{opacity:1}
+      to{transform:translateY(-120vh) rotate(45deg);opacity:0}
+    }
+
+    .card{
+      width:min(760px,94vw);
+      background:var(--card);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,45,111,.18);
+      border-radius:26px;
+      box-shadow:0 18px 60px rgba(16,24,40,.10);
+      padding:30px 22px;
+      text-align:center;
+      position:relative;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,45,111,.10);
+      border:1px solid rgba(255,45,111,.20);
+      font-size:13px;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:6px 0 10px;
+      font-size:clamp(28px,4vw,46px);
+      letter-spacing:.2px;
+    }
+
+    .sub{
+      margin:0 auto 18px;
+      max-width:62ch;
+      font-size:16px;
+      line-height:1.65;
+      opacity:.92;
+    }
+
+    .jp{
+      display:inline-block;
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:16px;
+      background:rgba(124,58,237,.08);
+      border:1px solid rgba(124,58,237,.18);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    button{
+      border:0;
+      border-radius:14px;
+      padding:12px 16px;
+      font-weight:900;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
+      font-size:16px;
+      min-width:180px;
+    }
+
+    .yes{
+      background:linear-gradient(135deg,var(--accent),#ff5aa5);
+      color:#fff;
+      box-shadow:0 10px 24px rgba(255,45,111,.28);
+    }
+    .yes:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,45,111,.32)}
+
+    .no{
+      background:#fff;
+      border:1px solid rgba(124,58,237,.25);
+      color:#3b2a5a;
+    }
+
+    .tiny{
+      font-size:12px;
+      opacity:.72;
+      margin-top:14px;
+    }
+
+    .result{
+      margin-top:18px;
+      padding:16px 14px;
+      border-radius:18px;
+      background:rgba(124,58,237,.08);
+      border:1px solid rgba(124,58,237,.18);
+      display:none;
+    }
+    .result strong{color:var(--accent2)}
+
+    .footer{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .copy{
+      background:rgba(0,0,0,.04);
+      border:1px solid rgba(0,0,0,.08);
+      color:#111;
+      font-weight:900;
+      font-size:14px;
+      padding:10px 12px;
+      border-radius:12px;
+      min-width:240px;
+      cursor:pointer;
+    }
+
+    /* Modal (Terms) */
+    .modalBack{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:9999;
+    }
+    .modal{
+      width:min(560px, 96vw);
+      background:#fff;
+      border-radius:18px;
+      box-shadow:0 18px 70px rgba(0,0,0,.22);
+      border:1px solid rgba(0,0,0,.08);
+      overflow:hidden;
+      text-align:left;
+    }
+    .modalHeader{
+      padding:14px 16px;
+      font-weight:900;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(180deg, rgba(255,45,111,.10), rgba(124,58,237,.06));
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .modalBody{
+      padding:14px 16px;
+      font-size:14px;
+      line-height:1.55;
+      color:#222;
+    }
+    .tc{
+      background:rgba(0,0,0,.04);
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:12px;
+      padding:10px 12px;
+      margin-top:10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      line-height:1.5;
+      white-space:pre-wrap;
+    }
+    .modalFooter{
+      padding:12px 16px;
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      border-top:1px solid rgba(0,0,0,.06);
+    }
+    .btnSmall{
+      border:0;
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:900;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .accept{
+      background:linear-gradient(135deg,var(--accent),#ff5aa5);
+      color:#fff;
+    }
+    .fakeDeny{
+      background:#fff;
+      border:1px solid rgba(124,58,237,.25);
+      color:#3b2a5a;
+    }
+
+    @keyframes pop{
+      0%{transform:scale(.98)}
+      45%{transform:scale(1.03)}
+      100%{transform:scale(1)}
+    }
+    .pop{animation:pop .22s ease-out}
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <div class="pill">💌 Ko-san only link (no screenshots allowed)</div>
+
+    <h1 id="headline">Ko-san… will you be my Valentine? 💘</h1>
+
+    <p class="sub" id="subline">
+      You opened this link so legally this is now a contract.<br/>
+      Please proceed with the correct decision.<br/>
+      No pressure (there is pressure). 😌💗
+      <span class="jp"><strong>日本語ちょっとだけ:</strong> 逃げられないよ、コーさん 😌（バレンタインね？）💝</span>
+    </p>
+
+    <div class="row">
+      <button class="yes" id="yesBtn">YES ✅💖</button>
+      <button class="no" id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="result" id="resultBox">
+      <div style="font-size:18px; margin-bottom:6px;">
+        <strong>Application Accepted ✔</strong> 😭💞
+      </div>
+
+      <div id="resultText" style="font-size:15px; line-height:1.65;">
+        Copy + send this to Sreeya:
+      </div>
+
+      <div class="footer">
+        <button class="copy" id="copyBtn">Copy the receipt 🧾💌</button>
+      </div>
+
+      <div class="tiny">No refunds. No returns.</div>
+    </div>
+
+    <div class="tiny">Made with extremely unserious love 💘</div>
+  </main>
+
+  <!-- Terms Modal -->
+  <div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-label="Terms and Conditions">
+    <div class="modal pop">
+      <div class="modalHeader">
+        <div>Valentine Contract — Terms & Conditions</div>
+        <div style="font-size:12px;opacity:.7;">v1.0 (Ko-san edition)</div>
+      </div>
+      <div class="modalBody">
+        By clicking <b>ACCEPT</b>, you agree to the following:
+        <div class="tc" id="tcText"></div>
+        <div style="margin-top:10px; font-size:12px; opacity:.75;">
+          (This is a joke. But also… not really.)
+        </div>
+      </div>
+      <div class="modalFooter">
+        <button class="btnSmall fakeDeny" id="denyBtn">Deny</button>
+        <button class="btnSmall accept" id="acceptBtn">ACCEPT ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Names (set) =====
+    const yourName = "Sreeya";
+    const hisName  = "Ko-san";
+
+    // Update headline
+    document.getElementById("headline").textContent = `${hisName}… will you be my Valentine? 💘`;
+
+    // Floating hearts
+    const hearts = document.getElementById("hearts");
+    const heartCount = 24;
+    for (let i = 0; i < heartCount; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random() * 100;
+      const delay = Math.random() * 6;
+      const dur = 6 + Math.random() * 8;
+      const size = 10 + Math.random() * 12;
+      h.style.left = left + "vw";
+      h.style.bottom = (-10 - Math.random() * 20) + "vh";
+      h.style.animationDelay = delay + "s";
+      h.style.animationDuration = dur + "s";
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      hearts.appendChild(h);
+    }
+
+    const resultBox = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    // Modal
+    const modalBack = document.getElementById("modalBack");
+    const acceptBtn = document.getElementById("acceptBtn");
+    const denyBtn = document.getElementById("denyBtn");
+    const tcText = document.getElementById("tcText");
+
+    const receiptMessage =
+      `Confirmed. ${hisName} has accepted the position of ${yourName}’s Valentine. Contract cannot be terminated. 🤝💘`;
+
+    // Funny T&C content
+    tcText.textContent =
+`1) You will reply "YES" with confidence.
+2) Mandatory: at least one (1) cute date.
+3) Mandatory: at least two (2) hugs.
+4) You agree Sreeya is always right (especially when wrong).
+5) Clause in Japanese: 逃げないでね。大事にするよ。 (Don’t run. I’ll cherish you.)
+6) Any attempt to say "no" will be treated as a typo.
+7) This contract auto-renews annually.`;
+
+    function openModal(){
+      modalBack.style.display = "flex";
+    }
+    function closeModal(){
+      modalBack.style.display = "none";
+    }
+
+    function showYes() {
+      resultBox.style.display = "block";
+      resultBox.classList.remove("pop");
+      void resultBox.offsetWidth;
+      resultBox.classList.add("pop");
+
+      resultText.textContent = `Copy + send this to ${yourName}: “${receiptMessage}”`;
+      burst();
+    }
+
+    // YES opens the Terms first (funny)
+    yesBtn.addEventListener("click", openModal);
+
+    // Deny button is a trap 😈
+    let denyCount = 0;
+    denyBtn.addEventListener("click", () => {
+      denyCount++;
+      const phrases = [
+        "Denied denial.",
+        "Nice try, Ko-san.",
+        "That button is decorative.",
+        "Incorrect selection.",
+        "We both know you meant ACCEPT.",
+        "Okay enough, ACCEPT now 😌"
+      ];
+      denyBtn.textContent = phrases[Math.min(denyCount, phrases.length-1)];
+
+      // move the deny button a bit
+      const x = (Math.random()*2 - 1) * 120;
+      const y = (Math.random()*2 - 1) * 40;
+      denyBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      // after a few denies, auto-accept
+      if (denyCount >= 4) {
+        closeModal();
+        showYes();
+      }
+    });
+
+    // Accept = show yes
+    acceptBtn.addEventListener("click", () => {
+      closeModal();
+      showYes();
+    });
+
+    // Click outside modal closes it (but… we keep the pressure)
+    modalBack.addEventListener("click", (e) => {
+      if (e.target === modalBack) closeModal();
+    });
+
+    // No button: runs away + eventually auto-accept
+    const noPhrases = [
+      "Nice try 😌",
+      "Incorrect answer 😭",
+      "Absolutely not 😂",
+      "Press YES pls",
+      "Be serious 💗",
+      "Try again, babe",
+      "Only YES works",
+      "I said what I said"
+    ];
+    let noCount = 0;
+
+    function dodgeNo() {
+      noCount++;
+      noBtn.textContent = noPhrases[Math.min(noCount, noPhrases.length-1)];
+      const x = (Math.random()*2 - 1) * 220;
+      const y = (Math.random()*2 - 1) * 160;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      if (noCount >= 6) {
+        openModal(); // force him into the contract modal 😌
+        noBtn.disabled = true;
+        noBtn.style.opacity = .55;
+        noBtn.style.cursor = "not-allowed";
+      }
+    }
+
+    noBtn.addEventListener("mouseenter", dodgeNo);
+    noBtn.addEventListener("click", dodgeNo);
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); dodgeNo(); }, {passive:false});
+
+    // Copy receipt
+    copyBtn.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(receiptMessage);
+        copyBtn.textContent = "Copied 🧾✅";
+        setTimeout(()=> copyBtn.textContent="Copy the receipt 🧾💌", 1200);
+      } catch(e){
+        alert("Copy failed — manually copy:\n\n" + receiptMessage);
+      }
+    });
+
+    // confetti-ish burst
+    function burst(){
+      for(let i=0;i<16;i++){
+        const s=document.createElement("div");
+        s.style.position="fixed";
+        s.style.left=(50+ (Math.random()*20-10))+"vw";
+        s.style.top=(45+ (Math.random()*10-5))+"vh";
+        s.style.width="8px";
+        s.style.height="8px";
+        s.style.borderRadius="999px";
+        s.style.background = (Math.random()>.5) ? "rgba(255,45,111,.9)" : "rgba(124,58,237,.9)";
+        s.style.pointerEvents="none";
+        s.style.zIndex=9999;
+        document.body.appendChild(s);
+
+        const dx = (Math.random()*2-1) * 240;
+        const dy = (Math.random()*2-1) * 240;
+        const start = performance.now();
+        const dur = 850 + Math.random()*450;
+
+        function anim(t){
+          const p = Math.min(1, (t-start)/dur);
+          s.style.transform = `translate(${dx*p}px, ${dy*p}px)`;
+          s.style.opacity = String(1-p);
+          if(p<1) requestAnimationFrame(anim);
+          else s.remove();
+        }
+        requestAnimationFrame(anim);
+      }
+    }
+  </script>
+</body>
+</html>
